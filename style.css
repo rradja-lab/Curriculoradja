@@ -1,0 +1,158 @@
+/* CORES PRINCIPAIS DO SITE */
+:root {
+  --azul: #a9c9d8;
+  --azul-escuro: #466779;
+  --rosa: #f3dfe2;
+  --dourado: #b99a68;
+  --bege: #faf7f1;
+  --texto: #46535a;
+  --branco: #ffffff;
+}
+
+/* AJUSTES GERAIS */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texto);
+  background: var(--bege);
+  line-height: 1.65;
+}
+
+/* CABEÇALHO E MENU */
+header {
+  background: var(--branco);
+  border-bottom: 1px solid #e8e0d8;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav-wrap {
+  max-width: 1120px;
+  margin: auto;
+  padding: 15px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.brand {
+  color: var(--azul-escuro);
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+}
+.brand span {
+  display: block;
+  color: var(--dourado);
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+nav a { color: var(--texto); text-decoration: none; font-size: .9rem; }
+nav a:hover, nav a.active { color: var(--dourado); }
+
+/* CONTEÚDO E TÍTULOS */
+main { max-width: 1120px; margin: auto; padding: 48px 24px 65px; min-height: 70vh; }
+.eyebrow {
+  color: var(--dourado);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-size: .76rem;
+  font-weight: bold;
+}
+h1, h2, h3 { color: var(--azul-escuro); font-family: Georgia, serif; line-height: 1.2; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin: 8px 0 14px; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.3rem; }
+p { color: #5c6870; }
+
+/* APRESENTAÇÃO PRINCIPAL */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 38px;
+  align-items: center;
+  padding: 25px 0 40px;
+}
+.hero-photo {
+  width: 100%;
+  max-height: 560px;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 10px;
+  box-shadow: 0 14px 35px #536b751c;
+}
+.hero h2 { font-family: Arial, sans-serif; font-size: 1.15rem; font-weight: normal; }
+
+/* BOTÕES, QUADROS E COLUNAS */
+.btn {
+  display: inline-block;
+  padding: 11px 18px;
+  margin: 10px 8px 0 0;
+  background: var(--azul-escuro);
+  color: white;
+  text-decoration: none;
+  border: 1px solid var(--azul-escuro);
+  border-radius: 5px;
+}
+.btn:hover { background: var(--dourado); border-color: var(--dourado); }
+.btn.outline { background: transparent; color: var(--azul-escuro); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.card {
+  background: var(--branco);
+  border: 1px solid #e9e2dc;
+  border-radius: 9px;
+  padding: 23px;
+  box-shadow: 0 7px 22px #536b750a;
+}
+.kicker { color: var(--dourado); font-size: .76rem; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; }
+.list { padding-left: 21px; }
+.list li { margin: 8px 0; }
+.banner {
+  margin: 25px 0;
+  padding: 20px 23px;
+  background: var(--rosa);
+  border-left: 4px solid var(--dourado);
+  border-radius: 5px;
+}
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 25px 0; }
+.stat { background: white; padding: 19px; border-bottom: 3px solid var(--azul); border-radius: 5px; }
+.stat strong { display: block; color: var(--azul-escuro); font: 1.35rem Georgia, serif; }
+.stat span { font-size: .88rem; }
+
+/* FOTOS INTERNAS */
+.content-photo {
+  width: 100%;
+  max-height: 470px;
+  object-fit: cover;
+  border-radius: 9px;
+  margin: 12px 0 22px;
+}
+.photo-caption { font-size: .82rem; color: #7a858a; margin-top: -14px; }
+
+/* FORMULÁRIO */
+form { display: grid; gap: 14px; max-width: 700px; }
+label { display: block; color: var(--azul-escuro); font-weight: bold; margin-bottom: 5px; }
+input, textarea, select {
+  width: 100%; padding: 12px; border: 1px solid #d9dfe0;
+  border-radius: 5px; font: inherit; background: white;
+}
+textarea { min-height: 130px; }
+button { cursor: pointer; font: inherit; }
+.note { color: #7a858a; font-size: .83rem; }
+
+/* RODAPÉ */
+footer { background: var(--azul-escuro); color: white; padding: 25px; text-align: center; }
+footer p { color: #edf4f6; margin: 5px; font-size: .9rem; }
+
+/* ADAPTAÇÃO PARA CELULAR */
+@media (max-width: 760px) {
+  .nav-wrap { align-items: flex-start; flex-direction: column; }
+  nav { justify-content: flex-start; }
+  .hero, .grid, .stats { grid-template-columns: 1fr; }
+  .hero-photo { max-height: 520px; }
+  main { padding-top: 32px; }
+}
