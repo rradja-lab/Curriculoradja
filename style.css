@@ -125,11 +125,15 @@ p { color: #5c6870; }
 
 /* FOTOS INTERNAS */
 .content-photo {
+  display: block;
   width: 100%;
-  max-height: 470px;
-  object-fit: cover;
+  max-width: 850px;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
   border-radius: 9px;
-  margin: 12px 0 22px;
+  margin: 12px auto 22px;
 }
 .photo-caption { font-size: .82rem; color: #7a858a; margin-top: -14px; }
 
@@ -156,3 +160,25 @@ footer p { color: #edf4f6; margin: 5px; font-size: .9rem; }
   .hero-photo { max-height: 520px; }
   main { padding-top: 32px; }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
